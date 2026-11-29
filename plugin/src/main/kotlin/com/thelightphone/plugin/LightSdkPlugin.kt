@@ -59,7 +59,7 @@ class LightSdkPlugin : Plugin<Project> {
             }
         }
 
-        private val DYNAMIC_VERSION_MARKERS =listOf("+", "[", "]", "(", ")", ",")
+        private val DYNAMIC_VERSION_MARKERS = listOf("+", "[", "]", "(", ")", ",")
 
         /**
          * Returns why [version] is not an exact version, or null if it is (or
@@ -85,7 +85,8 @@ class LightSdkPlugin : Plugin<Project> {
         val ALLOWED_PLUGINS = setOf(
             "com.android.application",
             "com.android.library",
-            "org.jetbrains.kotlin.android",
+            // REF-agp9-build-fixes: comment out next line for my local dev env; kotlin.android removed from allowlist — AGP 9.0 includes Kotlin support natively; it is no longer a valid plugin to apply
+            // "org.jetbrains.kotlin.android",
             "org.jetbrains.kotlin.jvm",
             "org.jetbrains.kotlin.plugin.compose",
             "org.jetbrains.kotlin.plugin.serialization",
@@ -502,7 +503,10 @@ class LightSdkPlugin : Plugin<Project> {
                         ) {
                             return@forEach
                         }
-                        violations.add(config.name, "file dependency not allowed (${dep.files.files.joinToString { it.name }})")
+                        violations.add(
+                            config.name,
+                            "file dependency not allowed (${dep.files.files.joinToString { it.name }})"
+                        )
                         return@forEach
                     }
 
@@ -511,7 +515,10 @@ class LightSdkPlugin : Plugin<Project> {
                     val group = dep.group ?: return@forEach
                     if (isKsp) {
                         if (!isAllowedKspProcessor(group, dep.name)) {
-                            violations.add(config.name, "${group}:${dep.name}:${dep.version ?: "?"} (KSP processor not allowed)")
+                            violations.add(
+                                config.name,
+                                "${group}:${dep.name}:${dep.version ?: "?"} (KSP processor not allowed)"
+                            )
                         }
                     } else {
                         if (!isAllowedCoordinate(group, dep.name)) {
