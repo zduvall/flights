@@ -16,10 +16,14 @@ Enter the project-specific development environment. This is required for all she
 nix develop ./local-dev
 ```
 
-Tip for vscode. Open the project from inside the nix shell.
+Tip for VS Code: Open the project from inside the Nix development shell.
+
+Adding `--profile ./local-dev/.nix-profile` creates a persistent profile for the development environment, ensuring its packages remain available after Nix garbage collection rather than needing to be downloaded again.
 
 ```zsh
-nix develop ./local-dev -c code .
+nix develop ./local-dev \
+  --profile ./local-dev/.nix-profile \
+  -c code .
 ```
 
 ---
