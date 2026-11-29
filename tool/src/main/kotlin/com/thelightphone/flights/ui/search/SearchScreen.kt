@@ -16,14 +16,13 @@ import androidx.compose.ui.Modifier
 import com.thelightphone.flights.data.AeroDataBoxClient
 import com.thelightphone.flights.data.FlightsRepository
 import com.thelightphone.flights.data.SettingsRepository
-import com.thelightphone.flights.model.EditorRequest
 import com.thelightphone.flights.ui.components.StatusMessage
-import com.thelightphone.flights.ui.editor.TextInputEditorScreen
 import com.thelightphone.flights.ui.navigation.FlightsTab
 import com.thelightphone.flights.ui.navigation.TabScaffold
 import com.thelightphone.sdk.InitialScreen
 import com.thelightphone.sdk.LightScreen
 import com.thelightphone.sdk.SealedLightActivity
+import com.thelightphone.sdk.textentry.LightTextEditResult
 import com.thelightphone.sdk.ui.LightIcon
 import com.thelightphone.sdk.ui.LightIcons
 import com.thelightphone.sdk.ui.LightText
@@ -76,18 +75,17 @@ class SearchScreen(
                     value = latestSearchValue,
                     placeholder = "",
                     onClick = {
-                        val editorRequest = EditorRequest(
+                        editText(
                             title = "Flight Code",
-                            initialValue = latestSearchValue,
-                        )
-                        navigateTo(
-                            screenFactory = { TextInputEditorScreen(it, editorRequest) },
-                            resultCallback = { query ->
-                                val normalizedFN = normalizeFlightNumber(query)
+                            text = latestSearchValue,
+                            singleLine = true,
+                        ) { result ->
+                            if (result is LightTextEditResult.Submitted) {
+                                val normalizedFN = normalizeFlightNumber(result.text)
                                 viewModel.setLatestSearch(normalizedFN)
                                 viewModel.handleSearchQuery(normalizedFN)
                             }
-                        )
+                        }
                     },
                     modifier = Modifier.weight(1f),
                     labelModifier = Modifier, // Override default top padding on label

@@ -9,14 +9,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import com.thelightphone.flights.data.AeroDataBoxClient
 import com.thelightphone.flights.data.SettingsRepository
-import com.thelightphone.flights.model.EditorRequest
 import com.thelightphone.flights.model.UsageLimits
 import com.thelightphone.flights.ui.components.StatusMessage
-import com.thelightphone.flights.ui.editor.TextInputEditorScreen
 import com.thelightphone.flights.ui.navigation.FlightsTab
 import com.thelightphone.flights.ui.navigation.TabScaffold
 import com.thelightphone.sdk.LightScreen
 import com.thelightphone.sdk.SealedLightActivity
+import com.thelightphone.sdk.textentry.LightTextEditResult
 import com.thelightphone.sdk.ui.lightClickable
 import com.thelightphone.sdk.ui.LightText
 import com.thelightphone.sdk.ui.LightTextField
@@ -60,14 +59,15 @@ class SettingsScreen(
                 value = apiKeyValue,
                 placeholder = "",
                 onClick = {
-                    val editorRequest = EditorRequest(
+                    editText(
                         title = "AeroDataBox RapidAPI Key",
-                        initialValue = apiKeyValue,
-                    )
-                    navigateTo(
-                        screenFactory = { TextInputEditorScreen(it, editorRequest) },
-                        resultCallback = viewModel::setApiKey
-                    )
+                        text = apiKeyValue,
+                        singleLine = true,
+                    ) { result ->
+                        if (result is LightTextEditResult.Submitted) {
+                            viewModel.setApiKey(result.text)
+                        }
+                    }
                 },
                 modifier = Modifier
                     .fillMaxWidth()
