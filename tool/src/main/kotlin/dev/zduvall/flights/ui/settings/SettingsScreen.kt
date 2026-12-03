@@ -62,7 +62,7 @@ class SettingsScreen(
                     editText(
                         title = "AeroDataBox RapidAPI Key",
                         text = apiKeyValue,
-                        singleLine = true,
+                        autoCapitalize = false,
                     ) { result ->
                         if (result is LightTextEditResult.Submitted) {
                             viewModel.setApiKey(result.text)

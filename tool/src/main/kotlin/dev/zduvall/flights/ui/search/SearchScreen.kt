@@ -79,6 +79,7 @@ class SearchScreen(
                             title = "Flight Code",
                             text = latestSearchValue,
                             singleLine = true,
+                            autoCapitalize = false,
                         ) { result ->
                             if (result is LightTextEditResult.Submitted) {
                                 val normalizedFN = normalizeFlightNumber(result.text)
