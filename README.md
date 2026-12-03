@@ -41,4 +41,8 @@ For the optional Nix development environment and emulator scripts, see [`local-d
 
 ---
 
-<p align="center">Enjoying Flights? Consider <a href="https://github.com/sponsors/zduvall">sponsoring its development</a> to help keep the project flying!</p>
+<p align="center">
+  <sub>
+    <em>Enjoying Flights? Consider <a href="https://github.com/sponsors/zduvall">sponsoring its development</a> to help keep the project flying!</em>
+  </sub>
+</p>
