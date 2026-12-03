@@ -1,5 +1,5 @@
 [tool]
-id = "com.thelightphone.flights"
+id = "dev.zduvall.flights"
 label = "Flights"
 versionCode = 5
 versionName = "0.1.4"

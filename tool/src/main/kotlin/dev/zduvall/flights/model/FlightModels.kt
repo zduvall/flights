@@ -1,4 +1,4 @@
-package com.thelightphone.flights.model
+package dev.zduvall.flights.model
 
 import kotlinx.serialization.Serializable
 

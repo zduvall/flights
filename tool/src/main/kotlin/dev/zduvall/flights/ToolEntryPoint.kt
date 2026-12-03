@@ -1,5 +1,5 @@
 // Do I even need this file?
-package com.thelightphone.flights
+package dev.zduvall.flights
 
 import android.util.Log
 import com.thelightphone.sdk.EntryPoint

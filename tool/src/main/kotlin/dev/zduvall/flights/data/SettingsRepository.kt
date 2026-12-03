@@ -1,8 +1,8 @@
-package com.thelightphone.flights.data
+package dev.zduvall.flights.data
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.*
-import com.thelightphone.flights.model.UsageLimits
+import dev.zduvall.flights.model.UsageLimits
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 

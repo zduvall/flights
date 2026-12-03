@@ -1,9 +1,9 @@
-package com.thelightphone.flights.data
+package dev.zduvall.flights.data
 
-import com.thelightphone.flights.model.ApiResult
-import com.thelightphone.flights.model.FlightAppNetwork
-import com.thelightphone.flights.model.Flight
-import com.thelightphone.flights.model.UsageLimits
+import dev.zduvall.flights.model.ApiResult
+import dev.zduvall.flights.model.FlightAppNetwork
+import dev.zduvall.flights.model.Flight
+import dev.zduvall.flights.model.UsageLimits
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.HttpRequestBuilder

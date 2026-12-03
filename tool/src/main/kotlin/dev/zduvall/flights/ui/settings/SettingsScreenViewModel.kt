@@ -1,13 +1,13 @@
-package com.thelightphone.flights.ui.settings
+package dev.zduvall.flights.ui.settings
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
-import com.thelightphone.flights.data.AeroDataBoxClient
-import com.thelightphone.flights.data.SettingsRepository
-import com.thelightphone.flights.model.ApiResult
-import com.thelightphone.flights.model.UsageLimits
+import dev.zduvall.flights.data.AeroDataBoxClient
+import dev.zduvall.flights.data.SettingsRepository
+import dev.zduvall.flights.model.ApiResult
+import dev.zduvall.flights.model.UsageLimits
 import com.thelightphone.sdk.LightViewModel
 import com.thelightphone.sdk.SimpleLightScreen
 import kotlinx.coroutines.NonCancellable

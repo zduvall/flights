@@ -1,4 +1,4 @@
-package com.thelightphone.flights.model
+package dev.zduvall.flights.model
 
 sealed interface ApiResult<out T> {
     data class Success<out T>(val data: T) : ApiResult<T>

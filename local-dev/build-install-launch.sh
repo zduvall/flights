@@ -10,7 +10,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 ADB=(adb -e)
-PACKAGE_NAME="com.thelightphone.flights"
+PACKAGE_NAME="dev.zduvall.flights"
 EMULATOR_PACKAGE="com.thelightphone.sdk.emulator"
 APK_DIR="$ROOT_DIR/tool/build/outputs/apk/debug"
 

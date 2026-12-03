@@ -1,10 +1,10 @@
-package com.thelightphone.flights.ui.navigation
+package dev.zduvall.flights.ui.navigation
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
-import com.thelightphone.flights.ui.history.HistoryScreen
-import com.thelightphone.flights.ui.search.SearchScreen
-import com.thelightphone.flights.ui.settings.SettingsScreen
+import dev.zduvall.flights.ui.history.HistoryScreen
+import dev.zduvall.flights.ui.search.SearchScreen
+import dev.zduvall.flights.ui.settings.SettingsScreen
 import com.thelightphone.sdk.SealedLightActivity
 import com.thelightphone.sdk.SimpleLightScreen
 import com.thelightphone.sdk.ui.LightBarButton

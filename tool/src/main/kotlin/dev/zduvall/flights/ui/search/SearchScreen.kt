@@ -1,4 +1,4 @@
-package com.thelightphone.flights.ui.search
+package dev.zduvall.flights.ui.search
 
 import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Row
@@ -13,12 +13,12 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.thelightphone.flights.data.AeroDataBoxClient
-import com.thelightphone.flights.data.FlightsRepository
-import com.thelightphone.flights.data.SettingsRepository
-import com.thelightphone.flights.ui.components.StatusMessage
-import com.thelightphone.flights.ui.navigation.FlightsTab
-import com.thelightphone.flights.ui.navigation.TabScaffold
+import dev.zduvall.flights.data.AeroDataBoxClient
+import dev.zduvall.flights.data.FlightsRepository
+import dev.zduvall.flights.data.SettingsRepository
+import dev.zduvall.flights.ui.components.StatusMessage
+import dev.zduvall.flights.ui.navigation.FlightsTab
+import dev.zduvall.flights.ui.navigation.TabScaffold
 import com.thelightphone.sdk.InitialScreen
 import com.thelightphone.sdk.LightScreen
 import com.thelightphone.sdk.SealedLightActivity

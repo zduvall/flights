@@ -1,10 +1,10 @@
-package com.thelightphone.flights.data
+package dev.zduvall.flights.data
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.thelightphone.flights.model.Flight
+import dev.zduvall.flights.model.Flight
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable

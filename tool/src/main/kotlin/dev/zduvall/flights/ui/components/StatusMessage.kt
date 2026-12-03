@@ -1,4 +1,4 @@
-package com.thelightphone.flights.ui.components
+package dev.zduvall.flights.ui.components
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable

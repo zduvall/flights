@@ -1,4 +1,4 @@
-package com.thelightphone.flights.ui.history
+package dev.zduvall.flights.ui.history
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.Alignment
@@ -8,10 +8,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
-import com.thelightphone.flights.data.FlightsRepository
-import com.thelightphone.flights.ui.navigation.FlightsTab
-import com.thelightphone.flights.ui.navigation.TabScaffold
-import com.thelightphone.flights.ui.search.SearchScreen
+import dev.zduvall.flights.data.FlightsRepository
+import dev.zduvall.flights.ui.navigation.FlightsTab
+import dev.zduvall.flights.ui.navigation.TabScaffold
+import dev.zduvall.flights.ui.search.SearchScreen
 import com.thelightphone.sdk.LightScreen
 import com.thelightphone.sdk.SealedLightActivity
 import com.thelightphone.sdk.ui.LightIcon

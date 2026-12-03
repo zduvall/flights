@@ -1,13 +1,13 @@
-package com.thelightphone.flights.ui.search
+package dev.zduvall.flights.ui.search
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
-import com.thelightphone.flights.data.AeroDataBoxClient
-import com.thelightphone.flights.data.FlightsRepository
-import com.thelightphone.flights.data.SearchHistory
-import com.thelightphone.flights.model.ApiResult
+import dev.zduvall.flights.data.AeroDataBoxClient
+import dev.zduvall.flights.data.FlightsRepository
+import dev.zduvall.flights.data.SearchHistory
+import dev.zduvall.flights.model.ApiResult
 import com.thelightphone.sdk.LightViewModel
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.SharingStarted

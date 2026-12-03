@@ -1,12 +1,12 @@
-package com.thelightphone.flights.ui.history
+package dev.zduvall.flights.ui.history
 
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import com.thelightphone.sdk.LightViewModel
-import com.thelightphone.flights.data.FlightsRepository
+import dev.zduvall.flights.data.FlightsRepository
 import kotlinx.coroutines.launch
-import com.thelightphone.flights.data.SearchHistory
+import dev.zduvall.flights.data.SearchHistory
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn

@@ -1,4 +1,4 @@
-package com.thelightphone.flights.ui.settings
+package dev.zduvall.flights.ui.settings
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -7,12 +7,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import com.thelightphone.flights.data.AeroDataBoxClient
-import com.thelightphone.flights.data.SettingsRepository
-import com.thelightphone.flights.model.UsageLimits
-import com.thelightphone.flights.ui.components.StatusMessage
-import com.thelightphone.flights.ui.navigation.FlightsTab
-import com.thelightphone.flights.ui.navigation.TabScaffold
+import dev.zduvall.flights.data.AeroDataBoxClient
+import dev.zduvall.flights.data.SettingsRepository
+import dev.zduvall.flights.model.UsageLimits
+import dev.zduvall.flights.ui.components.StatusMessage
+import dev.zduvall.flights.ui.navigation.FlightsTab
+import dev.zduvall.flights.ui.navigation.TabScaffold
 import com.thelightphone.sdk.LightScreen
 import com.thelightphone.sdk.SealedLightActivity
 import com.thelightphone.sdk.textentry.LightTextEditResult

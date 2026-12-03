@@ -1,4 +1,4 @@
-package com.thelightphone.flights.ui.search
+package dev.zduvall.flights.ui.search
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -7,8 +7,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.thelightphone.flights.model.Flight
-import com.thelightphone.flights.model.FlightStatus
+import dev.zduvall.flights.model.Flight
+import dev.zduvall.flights.model.FlightStatus
 import com.thelightphone.sdk.ui.LightText
 import com.thelightphone.sdk.ui.LightTextVariant
 import java.time.LocalDateTime
