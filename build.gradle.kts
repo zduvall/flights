@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.kotlin.jvm) apply false
-    // REF-agp9-build-fixes: comment out next line for my local dev env; kotlin.android removed from allowlist — AGP 9.0 includes Kotlin support natively; it is no longer a valid plugin to apply
     alias(libs.plugins.kotlin.android) apply false
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.library) apply false
