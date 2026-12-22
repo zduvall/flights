@@ -78,14 +78,14 @@ class SettingsScreen(
             )
             LightText(
                 text = """
-                    To obtain an API key, create an account on RapidAPI
-                    and subscribe to the "AeroDataBox" service. As of
-                    September 2026, a free tier is available offering up
-                    to 1,600 requests and 400 API units monthly, which
-                    should be sufficient for regular personal use. For
-                    the latest rate limits and pricing, visit
+                    - Visit https://rapidapi.com/ and create an account
+                    - Search the API database for “AeroDataBox” and subscribe to it
+                    - Under AeroDataBox go to Authorization tab to find your X-RapidAPI-Key
+                    - Enter your API key above to begin using the tool
+
+                    As of December 2026, a free tier is available offering up to 1,600 requests and 400 API units monthly, which should be sufficient for regular personal use. For the latest rate limits and pricing, visit:\n
                     https://rapidapi.com/aedbx-aedbx/api/aerodatabox/pricing.
-                """.trimIndent().replace("\n", " "),
+                """.trimIndent(),
                 variant = LightTextVariant.Superfine,
                 modifier = Modifier.padding(
                     start = 0.75f.gridUnitsAsDp(),
