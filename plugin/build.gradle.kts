@@ -15,6 +15,8 @@ version = rootProps.getProperty("sdkVersion")
 dependencies {
     implementation(gradleApi())
     implementation("com.google.devtools.ksp:symbol-processing-api:2.3.6")
+    // AGP is supplied by the consumer's classpath at runtime; we only need
+    // the types to compile against here, not to bundle them.    
     implementation("org.tomlj:tomlj:1.1.1")
     compileOnly("com.android.tools.build:gradle:8.12.3")
     testImplementation(kotlin("test"))
