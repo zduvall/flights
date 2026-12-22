@@ -5,8 +5,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
+import dev.zduvall.flights.BuildConfig
 import dev.zduvall.flights.data.AeroDataBoxClient
 import dev.zduvall.flights.data.SettingsRepository
 import dev.zduvall.flights.model.UsageLimits
@@ -104,6 +108,8 @@ class SettingsScreen(
                     onCheckKey = viewModel::fetchAndSetUsageLimits,
                 )
             }
+
+            About()
         }
     }
 }
@@ -155,4 +161,33 @@ private fun ApiKeyStatus(
 private fun dateFromNowPlusSeconds(seconds: Long): LocalDate {
     val zone = ZoneId.systemDefault()
     return Instant.now().plusSeconds(seconds).atZone(zone).toLocalDate()
+}
+
+/** Displays "About" section with app info. */
+@Composable
+private fun About() {
+    var isExpanded by remember { mutableStateOf(false) }
+
+    LightText(
+        text = "About",
+        variant = LightTextVariant.Copy,
+        modifier = Modifier
+            .padding(
+                bottom = 0.5f.gridUnitsAsDp(),
+                top = 0.25f.gridUnitsAsDp()
+            )
+            .lightClickable(
+                onClick = { isExpanded = !isExpanded }
+            )
+    )
+
+    if (isExpanded) {
+        StatusMessage(
+            "Version: ${BuildConfig.VERSION_NAME}" +
+                    "\n" +
+                    "Created by: Zach Duvall" +
+                    "\n" +
+                    "Github: https://github.com/zduvall/flights"
+        )
+    }
 }
