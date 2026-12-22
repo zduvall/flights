@@ -114,6 +114,8 @@ class SettingsScreen(
     }
 }
 
+// =============== API Key Status Section ===============
+
 /**
  * Displays the "Check API Key" button and a status line showing
  * loading state, error messages, or fetched usage limits.
@@ -162,6 +164,8 @@ private fun dateFromNowPlusSeconds(seconds: Long): LocalDate {
     val zone = ZoneId.systemDefault()
     return Instant.now().plusSeconds(seconds).atZone(zone).toLocalDate()
 }
+
+// =============== App Info Section ===============
 
 /** Displays "App Info" section with app info. */
 @Composable
