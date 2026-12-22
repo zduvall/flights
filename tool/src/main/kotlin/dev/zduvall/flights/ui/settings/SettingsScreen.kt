@@ -109,7 +109,7 @@ class SettingsScreen(
                 )
             }
 
-            About()
+            AppInfo()
         }
     }
 }
@@ -163,13 +163,13 @@ private fun dateFromNowPlusSeconds(seconds: Long): LocalDate {
     return Instant.now().plusSeconds(seconds).atZone(zone).toLocalDate()
 }
 
-/** Displays "About" section with app info. */
+/** Displays "App Info" section with app info. */
 @Composable
-private fun About() {
+private fun AppInfo() {
     var isExpanded by remember { mutableStateOf(false) }
 
     LightText(
-        text = "About",
+        text = "App Info",
         variant = LightTextVariant.Copy,
         modifier = Modifier
             .padding(
