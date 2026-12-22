@@ -26,6 +26,12 @@ plugins {
 android {
     compileSdk = rootProject.ext["compileSdk"] as Int
 
+    // Added this so I can generate `BuildConfig.VERSION_NAME` from
+    // `versionName` in lighttool.toml.
+    buildFeatures {
+        buildConfig = true
+    }
+
     signingConfigs {
         create("lightsdkDev") {
             storeFile = file("../sdk/keys/lightsdk-dev.jks")
