@@ -90,7 +90,7 @@ class SettingsScreen(
 
 var SECTION_TITLE_VARIANT = LightTextVariant.Copy
 var SECTION_TITLE_PADDING_TOP = 0.25f
-var SECTION_TITLE_PADDING_BOTTOM = 0.5f
+var SECTION_TITLE_PADDING_BOTTOM = 1f
 
 // =============== Set API Key Section ===============
 
@@ -106,7 +106,7 @@ private fun SetApiKey(
         variant = SECTION_TITLE_VARIANT,
         modifier = Modifier
             .padding(
-                top = SECTION_TITLE_PADDING_TOP.gridUnitsAsDp(),
+                // top -- no top since it's the first section
                 bottom = SECTION_TITLE_PADDING_BOTTOM.gridUnitsAsDp(),
             )
             .lightClickable(
