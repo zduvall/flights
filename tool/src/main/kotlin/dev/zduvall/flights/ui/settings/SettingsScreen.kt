@@ -54,15 +54,10 @@ class SettingsScreen(
             activeTab = FlightsTab.Settings,
             onNavigate = { navigateTo(it) },
         ) {
-            LightText(
-                text = "Provide your AeroDataBox RapidAPI key to start searching for flights.",
-                variant = LightTextVariant.Paragraph,
-            )
-            LightTextField(
-                label = "API Key:",
-                value = apiKeyValue,
-                placeholder = "",
-                onClick = {
+
+            SetApiKey(
+                apiKeyValue = apiKeyValue,
+                onEditApiKey = {
                     editText(
                         title = "AeroDataBox RapidAPI Key",
                         text = apiKeyValue,
@@ -73,12 +68,6 @@ class SettingsScreen(
                         }
                     }
                 },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 0.75f.gridUnitsAsDp()),
-                underlineStyleOverrides = LightTextFieldUnderlineStyle(
-                    widthFraction = 1.0f,
-                )
             )
 
             GetApiKey()
@@ -102,6 +91,49 @@ class SettingsScreen(
 var SECTION_TITLE_VARIANT = LightTextVariant.Copy
 var SECTION_TITLE_PADDING_TOP = 0.25f
 var SECTION_TITLE_PADDING_BOTTOM = 0.5f
+
+// =============== Set API Key Section ===============
+
+@Composable
+private fun SetApiKey(
+    apiKeyValue: String,
+    onEditApiKey: () -> Unit,
+) {
+    var isExpanded by remember { mutableStateOf(false) }
+
+    LightText(
+        text = "Set API Key",
+        variant = SECTION_TITLE_VARIANT,
+        modifier = Modifier
+            .padding(
+                top = SECTION_TITLE_PADDING_TOP.gridUnitsAsDp(),
+                bottom = SECTION_TITLE_PADDING_BOTTOM.gridUnitsAsDp(),
+            )
+            .lightClickable(
+                onClick = { isExpanded = !isExpanded }
+            )
+    )
+
+    if (isExpanded) {
+        LightText(
+            text = "Provide your AeroDataBox RapidAPI key to start searching for flights.",
+            variant = LightTextVariant.Paragraph,
+        )
+
+        LightTextField(
+            label = "API Key:",
+            value = apiKeyValue,
+            placeholder = "",
+            onClick = onEditApiKey,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 0.75f.gridUnitsAsDp()),
+            underlineStyleOverrides = LightTextFieldUnderlineStyle(
+                widthFraction = 1.0f,
+            )
+        )
+    }
+}
 
 // =============== Get API Key Section ===============
 
