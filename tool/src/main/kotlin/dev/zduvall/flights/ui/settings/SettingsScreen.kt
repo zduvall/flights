@@ -160,10 +160,11 @@ private fun SetApiKey(
     if (isExpanded) {
         LightText(
             text = "Provide your AeroDataBox RapidAPI key to start searching for flights.",
-            variant = LightTextVariant.Paragraph,
+            variant = LightTextVariant.Superfine,
             modifier = Modifier.padding(
                 start = SECTION_CONTENTS_PADDING_START.gridUnitsAsDp(),
-            )
+            ),
+            lighten = true,
         )
 
         LightTextField(
