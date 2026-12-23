@@ -91,6 +91,7 @@ class SettingsScreen(
 var SECTION_TITLE_VARIANT = LightTextVariant.Copy
 var SECTION_TITLE_PADDING_TOP = 1f
 var SECTION_TITLE_PADDING_BOTTOM = 0.5f
+var SECTION_CONTENTS_PADDING_START = 0.75f
 
 // =============== Get API Key Section ===============
 
@@ -125,9 +126,8 @@ private fun GetApiKey() {
                 """.trimIndent(),
             variant = LightTextVariant.Superfine,
             modifier = Modifier.padding(
-                start = 0.75f.gridUnitsAsDp(),
+                start = SECTION_CONTENTS_PADDING_START.gridUnitsAsDp(),
                 end = 0.75f.gridUnitsAsDp(),
-                bottom = 1f.gridUnitsAsDp()
             ),
             align = TextAlign.Justify,
             lighten = true,
@@ -161,6 +161,9 @@ private fun SetApiKey(
         LightText(
             text = "Provide your AeroDataBox RapidAPI key to start searching for flights.",
             variant = LightTextVariant.Paragraph,
+            modifier = Modifier.padding(
+                start = SECTION_CONTENTS_PADDING_START.gridUnitsAsDp(),
+            )
         )
 
         LightTextField(
@@ -170,7 +173,9 @@ private fun SetApiKey(
             onClick = onEditApiKey,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = 0.75f.gridUnitsAsDp()),
+                .padding(
+                    start = SECTION_CONTENTS_PADDING_START.gridUnitsAsDp(),
+                ),
             underlineStyleOverrides = LightTextFieldUnderlineStyle(
                 widthFraction = 1.0f,
             )
