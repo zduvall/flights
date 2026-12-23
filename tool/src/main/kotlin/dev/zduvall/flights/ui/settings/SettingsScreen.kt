@@ -89,7 +89,7 @@ class SettingsScreen(
 // =============== Sections ===============
 
 var SECTION_TITLE_VARIANT = LightTextVariant.Copy
-var SECTION_TITLE_PADDING_TOP = 1f
+var SECTION_TITLE_PADDING_TOP = 1.5f
 var SECTION_TITLE_PADDING_BOTTOM = 0.5f
 var SECTION_CONTENTS_PADDING_START = 0.75f
 
