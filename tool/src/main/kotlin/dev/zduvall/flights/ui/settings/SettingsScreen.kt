@@ -80,25 +80,8 @@ class SettingsScreen(
                     widthFraction = 1.0f,
                 )
             )
-            LightText(
-                text = """
-                    - Visit https://rapidapi.com/ and create an account
-                    - Search the API database for “AeroDataBox” and subscribe to it
-                    - Under AeroDataBox go to Authorization tab to find your X-RapidAPI-Key
-                    - Enter your API key above to begin using the tool
 
-                    As of December 2026, a free tier is available offering up to 1,600 requests and 400 API units monthly, which should be sufficient for regular personal use. For the latest rate limits and pricing, visit:\n
-                    https://rapidapi.com/aedbx-aedbx/api/aerodatabox/pricing.
-                """.trimIndent(),
-                variant = LightTextVariant.Superfine,
-                modifier = Modifier.padding(
-                    start = 0.75f.gridUnitsAsDp(),
-                    end = 0.75f.gridUnitsAsDp(),
-                    bottom = 1f.gridUnitsAsDp()
-                ),
-                align = TextAlign.Justify,
-                lighten = true,
-            )
+            GetApiKey()
 
             if (apiKeyValue.isNotEmpty()) {
                 ApiKeyStatus(
@@ -111,6 +94,49 @@ class SettingsScreen(
 
             AppInfo()
         }
+    }
+}
+
+// =============== App Info Section ===============
+
+/** Displays instructions for getting an API key. */
+@Composable
+private fun GetApiKey() {
+    var isExpanded by remember { mutableStateOf(false) }
+
+    LightText(
+        text = "Get API Key",
+        variant = LightTextVariant.Copy,
+        modifier = Modifier
+            .padding(
+                bottom = 0.5f.gridUnitsAsDp(),
+                top = 0.25f.gridUnitsAsDp()
+            )
+            .lightClickable(
+                onClick = { isExpanded = !isExpanded }
+            )
+    )
+
+    if (isExpanded) {
+        LightText(
+            text = """
+                    - Visit https://rapidapi.com/ and create an account
+                    - Search the API database for “AeroDataBox” and subscribe to it
+                    - Under AeroDataBox go to Authorization tab to find your X-RapidAPI-Key
+                    - Enter your API key above to begin using the tool
+
+                    As of December 2026, a free tier is available offering up to 1,600 requests and 400 API units monthly, which should be sufficient for regular personal use. For the latest rate limits and pricing, visit:\n
+                    https://rapidapi.com/aedbx-aedbx/api/aerodatabox/pricing.
+                """.trimIndent(),
+            variant = LightTextVariant.Superfine,
+            modifier = Modifier.padding(
+                start = 0.75f.gridUnitsAsDp(),
+                end = 0.75f.gridUnitsAsDp(),
+                bottom = 1f.gridUnitsAsDp()
+            ),
+            align = TextAlign.Justify,
+            lighten = true,
+        )
     }
 }
 
