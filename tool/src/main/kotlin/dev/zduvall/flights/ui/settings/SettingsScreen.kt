@@ -55,6 +55,8 @@ class SettingsScreen(
             onNavigate = { navigateTo(it) },
         ) {
 
+            GetApiKey()
+
             SetApiKey(
                 apiKeyValue = apiKeyValue,
                 onEditApiKey = {
@@ -69,8 +71,6 @@ class SettingsScreen(
                     }
                 },
             )
-
-            GetApiKey()
 
             if (apiKeyValue.isNotEmpty()) {
                 ApiKeyStatus(
@@ -91,6 +91,49 @@ class SettingsScreen(
 var SECTION_TITLE_VARIANT = LightTextVariant.Copy
 var SECTION_TITLE_PADDING_TOP = 0.25f
 var SECTION_TITLE_PADDING_BOTTOM = 1f
+
+// =============== Get API Key Section ===============
+
+/** Displays instructions for getting an API key. */
+@Composable
+private fun GetApiKey() {
+    var isExpanded by remember { mutableStateOf(false) }
+
+    LightText(
+        text = "Get API Key",
+        variant = SECTION_TITLE_VARIANT,
+        modifier = Modifier
+            .padding(
+                top = SECTION_TITLE_PADDING_TOP.gridUnitsAsDp(),
+                bottom = SECTION_TITLE_PADDING_BOTTOM.gridUnitsAsDp(),
+            )
+            .lightClickable(
+                onClick = { isExpanded = !isExpanded }
+            )
+    )
+
+    if (isExpanded) {
+        LightText(
+            text = """
+                    - Visit https://rapidapi.com/ and create an account
+                    - Search the API database for “AeroDataBox” and subscribe to it
+                    - Under AeroDataBox go to Authorization tab to find your X-RapidAPI-Key
+                    - Enter your API key below to begin using the tool
+
+                    As of December 2026, a free tier is available offering up to 1,600 requests and 400 API units monthly, which should be sufficient for regular personal use. For the latest rate limits and pricing, visit:\n
+                    https://rapidapi.com/aedbx-aedbx/api/aerodatabox/pricing.
+                """.trimIndent(),
+            variant = LightTextVariant.Superfine,
+            modifier = Modifier.padding(
+                start = 0.75f.gridUnitsAsDp(),
+                end = 0.75f.gridUnitsAsDp(),
+                bottom = 1f.gridUnitsAsDp()
+            ),
+            align = TextAlign.Justify,
+            lighten = true,
+        )
+    }
+}
 
 // =============== Set API Key Section ===============
 
@@ -131,49 +174,6 @@ private fun SetApiKey(
             underlineStyleOverrides = LightTextFieldUnderlineStyle(
                 widthFraction = 1.0f,
             )
-        )
-    }
-}
-
-// =============== Get API Key Section ===============
-
-/** Displays instructions for getting an API key. */
-@Composable
-private fun GetApiKey() {
-    var isExpanded by remember { mutableStateOf(false) }
-
-    LightText(
-        text = "Get API Key",
-        variant = SECTION_TITLE_VARIANT,
-        modifier = Modifier
-            .padding(
-                top = SECTION_TITLE_PADDING_TOP.gridUnitsAsDp(),
-                bottom = SECTION_TITLE_PADDING_BOTTOM.gridUnitsAsDp(),
-            )
-            .lightClickable(
-                onClick = { isExpanded = !isExpanded }
-            )
-    )
-
-    if (isExpanded) {
-        LightText(
-            text = """
-                    - Visit https://rapidapi.com/ and create an account
-                    - Search the API database for “AeroDataBox” and subscribe to it
-                    - Under AeroDataBox go to Authorization tab to find your X-RapidAPI-Key
-                    - Enter your API key above to begin using the tool
-
-                    As of December 2026, a free tier is available offering up to 1,600 requests and 400 API units monthly, which should be sufficient for regular personal use. For the latest rate limits and pricing, visit:\n
-                    https://rapidapi.com/aedbx-aedbx/api/aerodatabox/pricing.
-                """.trimIndent(),
-            variant = LightTextVariant.Superfine,
-            modifier = Modifier.padding(
-                start = 0.75f.gridUnitsAsDp(),
-                end = 0.75f.gridUnitsAsDp(),
-                bottom = 1f.gridUnitsAsDp()
-            ),
-            align = TextAlign.Justify,
-            lighten = true,
         )
     }
 }
