@@ -97,6 +97,12 @@ class SettingsScreen(
     }
 }
 
+// =============== Sections ===============
+
+var SECTION_TITLE_VARIANT = LightTextVariant.Copy
+var SECTION_TITLE_PADDING_TOP = 0.25f
+var SECTION_TITLE_PADDING_BOTTOM = 0.5f
+
 // =============== Get API Key Section ===============
 
 /** Displays instructions for getting an API key. */
@@ -106,11 +112,11 @@ private fun GetApiKey() {
 
     LightText(
         text = "Get API Key",
-        variant = LightTextVariant.Copy,
+        variant = SECTION_TITLE_VARIANT,
         modifier = Modifier
             .padding(
-                bottom = 0.5f.gridUnitsAsDp(),
-                top = 0.25f.gridUnitsAsDp()
+                top = SECTION_TITLE_PADDING_TOP.gridUnitsAsDp(),
+                bottom = SECTION_TITLE_PADDING_BOTTOM.gridUnitsAsDp(),
             )
             .lightClickable(
                 onClick = { isExpanded = !isExpanded }
@@ -156,9 +162,12 @@ private fun ApiKeyStatus(
     // Button to check API key and fetch usage limits
     LightText(
         text = "Check API Key",
-        variant = LightTextVariant.Copy,
+        variant = SECTION_TITLE_VARIANT,
         modifier = Modifier
-            .padding(bottom = 0.5f.gridUnitsAsDp())
+            .padding(
+                top = SECTION_TITLE_PADDING_TOP.gridUnitsAsDp(),
+                bottom = SECTION_TITLE_PADDING_BOTTOM.gridUnitsAsDp(),
+            )
             .lightClickable(
                 onClick = onCheckKey,
                 enabled = !isLoading
@@ -200,11 +209,11 @@ private fun AppInfo() {
 
     LightText(
         text = "App Info",
-        variant = LightTextVariant.Copy,
+        variant = SECTION_TITLE_VARIANT,
         modifier = Modifier
             .padding(
-                bottom = 0.5f.gridUnitsAsDp(),
-                top = 0.25f.gridUnitsAsDp()
+                top = SECTION_TITLE_PADDING_TOP.gridUnitsAsDp(),
+                bottom = SECTION_TITLE_PADDING_BOTTOM.gridUnitsAsDp(),
             )
             .lightClickable(
                 onClick = { isExpanded = !isExpanded }
