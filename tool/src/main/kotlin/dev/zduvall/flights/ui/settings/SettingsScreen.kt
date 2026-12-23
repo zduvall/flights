@@ -97,7 +97,7 @@ class SettingsScreen(
     }
 }
 
-// =============== App Info Section ===============
+// =============== Get API Key Section ===============
 
 /** Displays instructions for getting an API key. */
 @Composable
