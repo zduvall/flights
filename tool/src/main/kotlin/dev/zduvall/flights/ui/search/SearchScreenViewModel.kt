@@ -102,6 +102,11 @@ class SearchScreenViewModel(
                     //         "Network error: ${result.throwable.localizedMessage ?: result.throwable.message ?: "Unknown error"}"
                     // }
 
+                    // is ApiResult.Error.Serialization -> {
+                    //     errorMessage =
+                    //         "Failed to parse flight response: ${result.throwable.localizedMessage ?: result.throwable.message ?: "Unknown error"}"
+                    // }
+
                     else -> {
                         errorMessage = "An error occurred while fetching flight status. Please try again."
                     }
