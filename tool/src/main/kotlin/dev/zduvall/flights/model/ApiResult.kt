@@ -9,6 +9,7 @@ sealed interface ApiResult<out T> {
         data object NotFound : Error        // 404
         data object RateLimited : Error     // 429
         data object MissingAuth : Error     // Empty key locally
+        data class Serialization(val throwable: Throwable) : Error // Serialization error, e.g., JSON parsing failure
         data class Network(val throwable: Throwable) : Error
         data class Unknown(val throwable: Throwable? = null) : Error
     }
