@@ -73,8 +73,14 @@ class AeroDataBoxClient(
                 status == 429 -> ApiResult.Error.RateLimited
                 else -> ApiResult.Error.Http(status, response.status.description)
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
-            ApiResult.Error.Network(e)
+            if (e.isSerializationError()) {
+                ApiResult.Error.Serialization(e)
+            } else {
+                ApiResult.Error.Network(e)
+            }
         }
     }
 }
