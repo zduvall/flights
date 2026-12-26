@@ -12,6 +12,7 @@ object FlightAppNetwork {
         install(ContentNegotiation) {
             json(Json {
                 ignoreUnknownKeys = true
+                allowSpecialFloatingPointValues = true
             })
         }
     }

@@ -62,6 +62,13 @@ data class Distance(
     val feet: Double
 )
 
+fun Distance.isValid(): Boolean =
+    meter.isFinite() &&
+            km.isFinite() &&
+            mile.isFinite() &&
+            nm.isFinite() &&
+            feet.isFinite()
+
 @Serializable
 data class Pressure(
     val hPa: Double,

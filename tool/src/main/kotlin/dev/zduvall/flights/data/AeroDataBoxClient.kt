@@ -3,6 +3,7 @@ package dev.zduvall.flights.data
 import dev.zduvall.flights.model.ApiResult
 import dev.zduvall.flights.model.FlightAppNetwork
 import dev.zduvall.flights.model.Flight
+import dev.zduvall.flights.model.isValid
 import dev.zduvall.flights.model.UsageLimits
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -10,7 +11,14 @@ import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.statement.HttpResponse
+import io.ktor.serialization.ContentConvertException
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
+import kotlinx.serialization.SerializationException
+
+private fun Throwable.isSerializationError(): Boolean =
+    generateSequence<Throwable>(this) { it.cause }
+        .any { it is SerializationException || it is ContentConvertException }
 
 class AeroDataBoxClient(
     private val client: HttpClient = FlightAppNetwork.httpClient,
@@ -43,7 +51,12 @@ class AeroDataBoxClient(
                 }
             }
         ) { response ->
-            response.body<List<Flight>>()
+            response.body<List<Flight>>().map { flight ->
+                flight.copy(
+                    greatCircleDistance = flight.greatCircleDistance
+                        ?.takeIf { it.isValid() }
+                )
+            }
         }
 
     private suspend fun <T> get(
