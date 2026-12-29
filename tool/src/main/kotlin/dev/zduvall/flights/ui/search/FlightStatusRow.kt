@@ -4,9 +4,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import dev.zduvall.flights.model.Flight
 import dev.zduvall.flights.model.FlightStatus
 import com.thelightphone.sdk.ui.LightText
@@ -161,10 +164,30 @@ fun FlightStatusRow(
         // 3. City / Municipality · Date (e.g. "New York · Sat, Oct 3")
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            LightText(depLocationDate, variant = LightTextVariant.Detail)
-            LightText(arrLocationDate, variant = LightTextVariant.Detail)
+            // Use separate Boxes with a gap to ensure spacing and independent
+            // wrapping of city and date text when needed
+            Box(
+                modifier = Modifier.weight(1f),
+            ) {
+                LightText(
+                    depLocationDate,
+                    variant = LightTextVariant.Detail,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
+            Box(
+                modifier = Modifier.weight(1f),
+            ) {
+                LightText(
+                    arrLocationDate,
+                    variant = LightTextVariant.Detail,
+                    modifier = Modifier.fillMaxWidth(),
+                    align = TextAlign.End,
+                )
+            }
         }
 
         // 4. Active times and movement status labels
